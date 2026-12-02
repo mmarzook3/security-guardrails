@@ -1,0 +1,4 @@
+interface:
+  display_name: "Security Guardrails"
+  short_description: "Evidence-led secure builds, audits and safe hardening"
+  default_prompt: "Use $security-guardrails to assess this project, implement authorised scoped protections, and verify legitimate workflows and rollback."
