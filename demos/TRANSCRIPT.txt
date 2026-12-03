@@ -1,0 +1,20 @@
+SECURITY GUARDRAILS | offline demo
+Synthetic fixtures. No model API, network calls or production changes.
+The reference fix is checked in; this is not a live AI recording.
+
+1. TENANT ISOLATION
+   Before: 1/4 tests passed; 3 authorization cases failed.
+   Apply the evaluated reference fix in the temporary copy.
+   After:  4/4 tests passed. Other tenant and missing identity denied.
+
+2. EVIDENCE MINIMISATION
+   Input: synthetic token, cookie and raw URL fields.
+   Output: 1 event; 7 allowlisted fields; canary absent.
+   Attribution remains unverified. No compromise verdict inferred.
+
+3. DEPLOYMENT GATES
+   BLOCKED: lint failed, rollback missing, concurrent deployment.
+   No deploy, restart, ban or email attempted.
+
+PASS: all demo expectations verified; temporary copies removed.
+A fixture pass is not proof that a production system is secure.

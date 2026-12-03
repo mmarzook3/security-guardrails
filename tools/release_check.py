@@ -1,12 +1,14 @@
 """Offline package checks and explicit-file ZIP creation; never publishes anything."""
-import hashlib,ipaddress,json,re,zipfile
+import argparse,hashlib,ipaddress,json,re,zipfile
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 SKILL='skills/security-guardrails/'
 FILES=['README.md','LICENSE','SECURITY.md','.gitignore','.gitattributes','TEST-REPORT.md',
  'tools/install_local.py','tools/release_check.py','tests/test_sanitise_events.py',
- 'tests/EVALUATION.md','tests/fixtures/incident.json','tests/fixtures/tenant_store.py','tests/fixtures/test_tenant_store.py']
+ 'tests/EVALUATION.md','tests/fixtures/incident.json','tests/fixtures/tenant_store.py','tests/fixtures/test_tenant_store.py',
+ 'tests/test_demo.py','demos/README.md','demos/run_demo.py','demos/tenant_store_fixed.py',
+ 'demos/render_preview.py','demos/TRANSCRIPT.txt','demos/demo.svg']
 FILES += [SKILL+p for p in ['SKILL.md','LICENSE','agents/openai.yaml','assets/report-template.md',
  'references/secure-build.md','references/incident-evidence.md','references/live-hardening.md',
  'references/evidence-helper.md','scripts/sanitise_events.py']]
@@ -54,7 +56,11 @@ def archive(destination,entries):
     return {'file':destination.name,'sha256':hashlib.sha256(destination.read_bytes()).hexdigest(),'bytes':destination.stat().st_size,'files':len(entries)}
 
 if __name__=='__main__':
-    check();dist=ROOT/'dist';dist.mkdir(exist_ok=True)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--check-only',action='store_true');args=parser.parse_args()
+    check()
+    if args.check_only:
+        print(json.dumps({'checks':'passed','files':len(FILES),'archives':'not changed'}));raise SystemExit(0)
+    dist=ROOT/'dist';dist.mkdir(exist_ok=True)
     result=[archive(dist/'security-guardrails-0.1.0.zip',[(p,'security-guardrails/'+p[len(SKILL):]) for p in FILES if p.startswith(SKILL)]),
             archive(dist/'security-guardrails-source-0.1.0.zip',[(p,'security-guardrails-skill/'+p) for p in FILES])]
     (dist/'SHA256SUMS.txt').write_text(''.join(r['sha256']+'  '+r['file']+'\n' for r in result))

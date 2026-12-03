@@ -1,5 +1,25 @@
 # Release validation - 0.1.0
 
+## Main-branch demo and installation update - 3 December 2026
+
+The skill's nine distributed files are unchanged. The new offline demo replays
+the recorded reference fix in temporary copies, runs all four tenant tests
+before/after, invokes the real sanitiser and checks synthetic deployment gates.
+The transcript and static SVG are generated from an actual successful run,
+not a live Codex/Claude session. The main-branch unittest suite now has 12 cases,
+including the demo integration test; the demo additionally executes the four
+fixture cases in both states. The original vulnerable fixture remains unchanged.
+
+Skills CLI 1.10.0 installed the published GitHub skill into isolated project
+copies for Codex and Claude Code with `--copy --yes --json`. Telemetry was
+disabled and existing personal installations were not changed. This verifies
+the installer flow, not Skills.sh endorsement/ranking or Claude model behaviour.
+No new billed Claude run, CI workflow, live deployment or LinkedIn post occurred.
+The v0.1.0 release assets remain immutable; use `main` for this demo/docs update.
+The local browser did not permit the SVG file URL. SVG XML structure, bounds
+used by the renderer and absence of script/foreignObject elements were checked;
+a rendered browser visual inspection is not claimed.
+
 Date: 2 December 2026. Platform tested: Windows, Python 3.10.
 Release posture: suitable for public review/pilot distribution with the limits
 below. This is not a security certification or universal agent-behaviour guarantee.

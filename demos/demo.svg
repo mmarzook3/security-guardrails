@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+<title id="title">Security Guardrails: actual offline demo output</title>
+<desc id="desc">Tenant tests go from one of four passing to four of four. Synthetic sensitive fields are removed. Deployment stays blocked. This is not a live AI recording.</desc>
+<rect width="1100" height="590" rx="18" fill="#101923"/>
+<path d="M24 60H1076" stroke="#334252"/>
+<text x="32" y="39" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="16" fill="#b8c6d4">python demos/run_demo.py</text>
+<text x="32" y="94" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">SECURITY GUARDRAILS | offline demo</text>
+<text x="32" y="118" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">Synthetic fixtures. No model API, network calls or production changes.</text>
+<text x="32" y="142" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">The reference fix is checked in; this is not a live AI recording.</text>
+<text x="32" y="166" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec"></text>
+<text x="32" y="190" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">1. TENANT ISOLATION</text>
+<text x="32" y="214" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#8ed7ac">   Before: 1/4 tests passed; 3 authorization cases failed.</text>
+<text x="32" y="238" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">   Apply the evaluated reference fix in the temporary copy.</text>
+<text x="32" y="262" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#8ed7ac">   After:  4/4 tests passed. Other tenant and missing identity denied.</text>
+<text x="32" y="286" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec"></text>
+<text x="32" y="310" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">2. EVIDENCE MINIMISATION</text>
+<text x="32" y="334" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">   Input: synthetic token, cookie and raw URL fields.</text>
+<text x="32" y="358" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">   Output: 1 event; 7 allowlisted fields; canary absent.</text>
+<text x="32" y="382" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">   Attribution remains unverified. No compromise verdict inferred.</text>
+<text x="32" y="406" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec"></text>
+<text x="32" y="430" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">3. DEPLOYMENT GATES</text>
+<text x="32" y="454" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#f3bf69">   BLOCKED: lint failed, rollback missing, concurrent deployment.</text>
+<text x="32" y="478" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">   No deploy, restart, ban or email attempted.</text>
+<text x="32" y="502" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec"></text>
+<text x="32" y="526" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#8ed7ac">PASS: all demo expectations verified; temporary copies removed.</text>
+<text x="32" y="550" font-family="Consolas,DejaVu Sans Mono,monospace" font-size="15" fill="#dbe4ec">A fixture pass is not proof that a production system is secure.</text>
+</svg>

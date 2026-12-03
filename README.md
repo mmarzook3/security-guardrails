@@ -1,29 +1,77 @@
 # Security Guardrails
 
-Version 0.1.0. A portable Agent Skill for evidence-led secure development,
-incident investigation and reversible deployment hardening.
+**Help Codex and Claude investigate security risks and harden projects without
+blindly breaking production.**
+
+An MIT-licensed Agent Skill for secure development, incident triage and scoped,
+reversible hardening. Skill version 0.1.0; the latest demo and documentation
+are on `main`.
 
 [Download v0.1.0](https://github.com/mmarzook3/security-guardrails/releases/tag/v0.1.0)
 | [Validation and limitations](TEST-REPORT.md)
 | [Private vulnerability reporting](https://github.com/mmarzook3/security-guardrails/security/advisories/new)
 
-It helps an agent discover the real environment, distinguish probes from
-compromise, protect sensitive evidence, implement scoped controls and verify
-legitimate workflows. It is **not** an antivirus, autonomous firewall, compliance
-certification, permission bypass, or guarantee of the best possible security.
-No telemetry, cloud service, hooks, network scanner or live-deployment automation
-is included. The optional Python helper is offline and standard-library-only.
+| When you need to... | The skill guides the agent to... |
+| --- | --- |
+| Build a security-sensitive feature | Check authentication, object/tenant authorization and meaningful denial tests |
+| Investigate suspicious traffic | Separate probes, normal traffic and confirmed outcomes; minimise sensitive evidence |
+| Harden an existing deployment | Discover real ingress paths, scope controls, prepare rollback and verify normal use |
+
+It is **not** an antivirus, autonomous firewall, compliance certification or
+guarantee of an attack-proof system. Installing it grants no server access and
+changes no production settings. There are no hooks, paid services or telemetry
+in this skill; the optional Python helper runs offline. The third-party
+one-command installer has its own telemetry, described below.
+
+## See it work
+
+![Actual offline demo output: tenant tests improve from one of four to four of four, sensitive fields are removed, and deployment stays blocked. Not a live AI recording.](demos/demo.svg)
+
+**This preview is generated from an actual offline demo run, not a staged AI
+conversation.** It replays the reference fix from our earlier Codex evaluation,
+runs the tests and evidence helper, and checks synthetic deployment gates.
+No model API or live system is used.
+
+```sh
+git clone --depth 1 https://github.com/mmarzook3/security-guardrails.git
+cd security-guardrails
+python demos/run_demo.py
+```
+
+[Demo walkthrough and transcript](demos/README.md) | [Actual test coverage](TEST-REPORT.md)
 
 ## Install
 
-### Quick start: Codex or Claude Code
+### One command: Codex and Claude Code
+
+With Node.js/npm and Git available, run this from the project where you want
+the skill installed, and review the installer prompts:
+
+```sh
+npx skills@1.10.0 add mmarzook3/security-guardrails --agent codex claude-code --copy
+```
+
+This uses the third-party [Skills CLI](https://skills.sh/docs/cli), pinned to
+the tested version. It installs project-level copies for both agents; add `-g`
+only if you want user-level installation. Use `--agent codex` or
+`--agent claude-code` for just one. Review any existing skill before replacing it.
+
+The CLI may fetch the package/repository and contact its audit service. It
+collects installation telemetry by default. To opt out, set
+`DISABLE_TELEMETRY=1` before running it: `$env:DISABLE_TELEMETRY='1'` in PowerShell,
+or `export DISABLE_TELEMETRY=1` in bash/zsh. Our isolated installation test used
+telemetry opt-out; it was not used to manufacture leaderboard installs.
+We do not claim a Skills.sh listing, audit endorsement or ranking from this test.
+The Python/manual methods below do not use that CLI or its telemetry.
+
+### Alternative: local Python installer
 
 Requires Git and Python 3.10+ for the installer. It copies local files and checks
 their hashes; it does not install dependencies, change permissions/settings,
 enable hooks or access a model API. Review the downloaded files before running it.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/mmarzook3/security-guardrails.git
+git clone --depth 1 https://github.com/mmarzook3/security-guardrails.git
 cd security-guardrails
 ```
 
